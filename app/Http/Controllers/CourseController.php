@@ -9,7 +9,7 @@ class CourseController extends Controller
 {
     public function index()
     {
-        $courses = Course::latest()->paginate(10);
+        $courses = Course::all();
 
         return view('courses.index', compact('courses'));
     }
@@ -34,8 +34,7 @@ class CourseController extends Controller
 
         Course::create($data);
 
-        return redirect()
-            ->route('courses.index')
+        return redirect()->route('courses.index')
             ->with('success', 'Course created successfully.');
     }
 
@@ -64,8 +63,7 @@ class CourseController extends Controller
 
         $course->update($data);
 
-        return redirect()
-            ->route('courses.index')
+        return redirect()->route('courses.index')
             ->with('success', 'Course updated successfully.');
     }
 
@@ -73,8 +71,7 @@ class CourseController extends Controller
     {
         $course->delete();
 
-        return redirect()
-            ->route('courses.index')
+        return redirect()->route('courses.index')
             ->with('success', 'Course deleted successfully.');
     }
 }
