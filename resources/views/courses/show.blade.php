@@ -1,3 +1,4 @@
+
 @extends('layouts.app')
 
 @section('title', 'Course Details')
@@ -22,7 +23,7 @@
         </div>
 
         <div class="card-body p-4">
-            <h2 class="h4 mb-4">{{ $course->name }}</h2>
+            <h2 class="h4 mb-4">{{ $course->title }}</h2>
 
             <div class="row g-4">
                 <div class="col-md-6">
@@ -31,8 +32,8 @@
                 </div>
 
                 <div class="col-md-6">
-                    <p class="text-secondary mb-1">Difficulty Level</p>
-                    <p class="fw-semibold">{{ $course->difficulty }}</p>
+                    <p class="text-secondary mb-1">Course Code</p>
+                    <p class="fw-semibold">{{ $course->code }}</p>
                 </div>
 
                 <div class="col-12">
@@ -42,23 +43,7 @@
 
                 <div class="col-md-6">
                     <p class="text-secondary mb-1">Duration</p>
-                    <p class="fw-semibold">{{ $course->duration }} weeks</p>
-                </div>
-
-                <div class="col-md-6">
-                    <p class="text-secondary mb-1">Course Fee</p>
-                    <p class="fw-semibold">
-                        {{ number_format((float) $course->fee, 2) }}
-                    </p>
-                </div>
-
-                <div class="col-md-6">
-                    <p class="text-secondary mb-1">Status</p>
-                    @if ($course->is_active)
-                        <span class="badge text-bg-success">Active</span>
-                    @else
-                        <span class="badge text-bg-secondary">Inactive</span>
-                    @endif
+                    <p class="fw-semibold">{{ $course->duration_weeks }} weeks</p>
                 </div>
 
                 <div class="col-md-6">

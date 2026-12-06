@@ -153,7 +153,7 @@
             border-color: #26364a;
         }
 
-        /* Links: do not override Bootstrap button styles */
+        /* Links */
         a:not(.btn) {
             text-decoration: none;
         }
@@ -182,12 +182,17 @@
 </head>
 
 <body>
+
+    <!-- Navigation Bar -->
     @include('partials.navbar')
 
+    <!-- Main Page Content -->
     <main class="container">
+
         @if (session('success'))
             <div class="alert alert-success alert-dismissible fade show" role="alert">
                 {{ session('success') }}
+
                 <button
                     type="button"
                     class="btn-close"
@@ -198,11 +203,17 @@
         @endif
 
         @yield('content')
+
     </main>
 
+    <!-- Footer -->
     @include('partials.footer')
 
     <!-- Bootstrap JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Page-specific JavaScript -->
+    @stack('scripts')
+
 </body>
 </html>

@@ -1,19 +1,57 @@
+
 @csrf
 
 <div class="row g-3">
-    <!-- Course Name -->
+
+    <!-- Course Title -->
     <div class="col-12">
-        <label for="name" class="form-label">Course Name *</label>
+        <label for="title" class="form-label">Course Name *</label>
         <input
             type="text"
-            id="name"
-            name="name"
-            class="form-control @error('name') is-invalid @enderror"
-            value="{{ old('name', $course->name ?? '') }}"
+            id="title"
+            name="title"
+            class="form-control @error('title') is-invalid @enderror"
+            value="{{ old('title', $course->title ?? '') }}"
             placeholder="Enter course name"
             required
         >
-        @error('name')
+        @error('title')
+            <div class="invalid-feedback">{{ $message }}</div>
+        @enderror
+    </div>
+
+    <!-- Course Code -->
+    <div class="col-md-6">
+        <label for="code" class="form-label">Course Code *</label>
+        <input
+            type="text"
+            id="code"
+            name="code"
+            class="form-control @error('code') is-invalid @enderror"
+            value="{{ old('code', $course->code ?? '') }}"
+            placeholder="e.g. CS102"
+            required
+        >
+        @error('code')
+            <div class="invalid-feedback">{{ $message }}</div>
+        @enderror
+    </div>
+
+    <!-- Duration -->
+    <div class="col-md-6">
+        <label for="duration_weeks" class="form-label">
+            Duration (weeks) *
+        </label>
+        <input
+            type="number"
+            id="duration_weeks"
+            name="duration_weeks"
+            min="1"
+            class="form-control @error('duration_weeks') is-invalid @enderror"
+            value="{{ old('duration_weeks', $course->duration_weeks ?? 1) }}"
+            required
+        >
+        @error('duration_weeks')
             <div class="invalid-feedback">{{ $message }}</div>
         @enderror
     </div>
@@ -34,89 +72,6 @@
         @enderror
     </div>
 
-    <!-- Duration -->
-    <div class="col-md-6">
-        <label for="duration" class="form-label">Duration (weeks) *</label>
-        <input
-            type="number"
-            id="duration"
-            name="duration"
-            min="1"
-            max="104"
-            class="form-control @error('duration') is-invalid @enderror"
-            value="{{ old('duration', $course->duration ?? '') }}"
-            placeholder="e.g. 12"
-            required
-        >
-        @error('duration')
-            <div class="invalid-feedback">{{ $message }}</div>
-        @enderror
-    </div>
-
-    <!-- Fee -->
-    <div class="col-md-6">
-        <label for="fee" class="form-label">Course Fee *</label>
-        <input
-            type="number"
-            id="fee"
-            name="fee"
-            min="0"
-            max="999999.99"
-            step="0.01"
-            class="form-control @error('fee') is-invalid @enderror"
-            value="{{ old('fee', $course->fee ?? '') }}"
-            placeholder="Enter course fee"
-            required
-        >
-        @error('fee')
-            <div class="invalid-feedback">{{ $message }}</div>
-        @enderror
-    </div>
-
-    <!-- Difficulty -->
-    <div class="col-md-6">
-        <label for="difficulty" class="form-label">Difficulty Level *</label>
-        <select
-            id="difficulty"
-            name="difficulty"
-            class="form-select @error('difficulty') is-invalid @enderror"
-            required
-        >
-            <option value="">Select difficulty</option>
-
-            @foreach (['Easy', 'Medium', 'Hard'] as $level)
-                <option
-                    value="{{ $level }}"
-                    {{ old('difficulty', $course->difficulty ?? '') === $level ? 'selected' : '' }}
-                >
-                    {{ $level }}
-                </option>
-            @endforeach
-        </select>
-        @error('difficulty')
-            <div class="invalid-feedback">{{ $message }}</div>
-        @enderror
-    </div>
-
-    <!-- Active Status -->
-    <div class="col-12">
-        <div class="form-check form-switch mt-2">
-            <input
-                class="form-check-input"
-                type="checkbox"
-                id="is_active"
-                name="is_active"
-                value="1"
-                {{ old('is_active', $course->is_active ?? true) ? 'checked' : '' }}
-            >
-            <label class="form-check-label fw-semibold" for="is_active">
-                Currently offered (active)
-            </label>
-        </div>
-        <small class="text-secondary">
-            Enable this option if students can currently enrol in the course.
-        </small>
-    </div>
 </div>
 
 <!-- Form Actions -->

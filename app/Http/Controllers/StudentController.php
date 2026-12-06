@@ -10,12 +10,10 @@ class StudentController extends Controller
 {
     public function index()
     {
-        $students = Student::latest()->paginate(10);
-
-        return view('student.list', [
-            'students' => $students,
-        ]);
+        return view('student.list');
     }
+
+
 
     public function show($id)
     {
@@ -25,7 +23,45 @@ class StudentController extends Controller
             'student' => $student,
         ]);
     }
+public function data(Request $request)
+{
+    // Get the search term
+    $search = $request->input('search', '');
 
+    // Get the requested page
+    $page = max(1, (int) $request->input('page', 1));
+
+    // Number of students per page
+    $perPage = 10;
+
+    // Create the student query
+    $query = Student::query();
+
+    // Search students by name
+    if (!empty($search)) {
+        $query->where('name', 'like', '%' . $search . '%');
+    }
+
+    // Get the total number of matching students
+    $totalStudents = $query->count();
+
+    // Calculate the last page
+    $lastPage = max(1, (int) ceil($totalStudents / $perPage));
+
+    // Retrieve students for the requested page
+    $students = $query
+        ->latest()
+        ->take($perPage)
+        ->skip(($page - 1) * $perPage)
+        ->get();
+
+    // Return the data as JSON
+    return response()->json([
+        'students' => $students,
+        'current_page' => $page,
+        'last_page' => $lastPage,
+    ]);
+}
     public function create()
     {
         return view('student.create');

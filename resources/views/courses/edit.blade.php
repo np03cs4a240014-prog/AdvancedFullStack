@@ -7,7 +7,7 @@
         <h1 class="mb-1">Edit Course</h1>
         <p class="text-secondary mb-0">
             Update the details for
-            <strong>{{ $course->name }}</strong>.
+            <strong>{{ $course->title }}</strong>.
         </p>
     </div>
 
